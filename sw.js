@@ -1,6 +1,6 @@
 // Saves the whole app on the first visit so it opens without internet.
 // Change VERSION on every release so phones pick up the new files.
-const VERSION = "al-final-v6";
+const VERSION = "al-final-v7";
 const FILES = [
   "./", "index.html", "app.html", "styles.css", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png",
   "src/app.js", "src/parser.js", "src/finance.js", "src/plan.js", "src/warnings.js", "src/i18n.js",

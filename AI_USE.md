@@ -12,6 +12,7 @@ Este proyecto se hizo con **Claude**, un asistente de IA de Anthropic.
 - Hizo el diseño visual.
 - Modeló los objetos 3D y generó las imágenes, escribiendo código para Blender.
 - Ejecutó las pruebas y corrigió los errores.
+- Hizo el video de demostración: guion, grabación de la app real y edición. La narración es una voz de computadora (Kokoro, con sherpa-onnx), no la voz de Gabriel.
 
 **Qué hizo el autor**
 
@@ -26,7 +27,7 @@ No se usó un generador de imágenes por IA. Las imágenes son renders de Blende
 
 ## Declaration in English
 
-Claude (Anthropic), an AI assistant, proposed the idea and wrote the code, tests, texts and visual design, and modeled and rendered the pictures through Blender scripts, all under Gabriel's direction. The published app does not call any generative AI service. Photos are read on the device with Tesseract OCR.
+Claude (Anthropic), an AI assistant, proposed the idea and wrote the code, tests, texts and visual design, and modeled and rendered the pictures through Blender scripts, all under Gabriel's direction. Claude also made the demo video, narrated by a computer-generated voice. The published app does not call any generative AI service. Photos are read on the device with Tesseract OCR.
 
 ## Librerías y recursos incluidos
 

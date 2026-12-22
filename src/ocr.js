@@ -30,9 +30,24 @@ async function prepare(file) {
   return canvas;
 }
 
-// Fixes the mistakes that matter here: a "$" read as "S", and "$ 199".
+// In big letters the reader sometimes adds a space: "INTEREST-F REE". Only
+// these phrases are joined again, so the rest of the ad is never changed.
+const CLAIMS = ["interest-free", "no interest", "sin intereses"];
+
+function joinClaims(text) {
+  for (const claim of CLAIMS) {
+    const withSpaces = new RegExp("\\b" + claim.split("").join(" ?") + "\\b", "gi");
+    text = text.replace(withSpaces, (found) => {
+      if (found.toLowerCase() === claim) return found;
+      return found === found.toUpperCase() ? claim.toUpperCase() : claim;
+    });
+  }
+  return text;
+}
+
+// Fixes the mistakes that matter here: a "$" read as "S", "$ 199" and split claims.
 export function cleanUp(text) {
-  return text
+  return joinClaims(text)
     .replace(/(^|[\s(])[S§](?=\s?\d)/gm, "$1$")
     .replace(/\$\s+(?=\d)/g, "$")
     .replace(/(\d)\s+,\s*(?=\d{3}\b)/g, "$1,")

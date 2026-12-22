@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Al Final: lo que de verdad pagas</title>
+<meta name="claude:search" content="Al Final is a bilingual credit purchase analyzer. A person pastes an installment ad or takes a photo of it, and gets the total cost, estimated yearly rate, amortization schedule, scenarios, payment calendar, budget impact and a side-by-side comparison of offers. Formal look inspired by banknote engraving, in plum and vermilion. Also known as: loan calculator, buy now pay later cost, meses sin intereses, CAT.">
+<meta name="description" content="Análisis formal de compras a crédito: costo total, tasa anual, amortización y escenarios a partir del texto o la foto de un anuncio.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2c1030">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <canvas id="engraving" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" id="home" href="index.html">Al Final</a>
+      <button id="lang" type="button" class="link">English</button>
+    </div>
+    <h1 data-t="title">Lo que una compra a crédito cuesta en realidad</h1>
+    <p class="sub" data-t="subtitle">Presente el anuncio. Reciba el costo total, la tasa anual y un análisis pago por pago.</p>
+    <label for="ad" data-t="adLabel">Texto del anuncio</label>
+    <textarea id="ad" rows="3" spellcheck="false" autocomplete="off"></textarea>
+    <div class="tools">
+      <label class="btn light" id="photoButton"><input type="file" id="photo" accept="image/*"><span id="photoText"></span></label>
+      <button type="button" class="link" id="paste" hidden></button><button type="button" class="link" id="clear"></button>
+      <label class="pick"><span data-t="tryOne">Ejemplos</span><select id="examples"></select></label>
+    </div>
+    <p id="photoStatus" class="status" role="status"></p>
+  </div>
+</header>
+
+<main><div class="tabs" id="tabs" role="tablist"></div><div class="wrap" id="views"></div></main>
+
+<footer><div class="wrap">
+  <p data-t="privacy"></p>
+  <p data-t="disclaimer"></p>
+</div></footer>
+<div id="report"></div>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

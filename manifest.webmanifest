@@ -1,0 +1,15 @@
+{
+  "name": "Al Final",
+  "short_name": "Al Final",
+  "description": "Cuánto pagas al final / What you really pay",
+  "start_url": "app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2c1030",
+  "theme_color": "#2c1030",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "share_target": { "action": "app.html", "method": "GET", "params": { "title": "title", "text": "text" } }
+}

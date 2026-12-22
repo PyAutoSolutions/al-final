@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es" class="still">
+<head>
+<meta charset="utf-8">
+<title>Al Final: lo que de verdad pagas</title>
+<meta name="claude:search" content="Al Final is an illustrated scrolling story that leads to a credit purchase analyzer. It follows one weekly payment across 104 weeks on a kitchen table with coins, a clay mug, a price tag and a calculator, with a 3D table to touch, and then opens the tool that reads installment ads and shows their total cost. Plum and vermilion, Spanish and English.">
+<meta name="description" content="Un pago de $199 a la semana parece poquito. Recorra la historia y analice cualquier anuncio a crédito.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2c1030">
+<script src="story/forward.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="story/hero-p.webp" media="(orientation:portrait)">
+<link rel="preload" as="image" href="story/hero-l.webp" media="(orientation:landscape)">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bodoni.woff2" crossorigin>
+<link rel="stylesheet" href="story/story.css">
+</head>
+<body>
+<a class="skip" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
+<header class="bar">
+  <a class="brand" href="#portada">Al Final</a>
+  <span><button type="button" id="lang" class="plain" lang="en">English</button>
+  <a class="btn small" href="app.html" data-app data-en="Try it">Probar</a></span>
+  <i id="progress"></i>
+</header>
+<nav class="chapters" aria-label="Capítulos" data-en-label="Chapters">
+  <a href="#portada" data-en="Start">Inicio</a><a href="#anuncio" data-en="The ad">El anuncio</a><a href="#camino" data-en="The coin">La moneda</a><a href="#numeros" data-en="The numbers">Los números</a><a href="#juego" data-en="Game">Juego</a><a href="#trato" data-en="Your deal">Su trato</a><a href="#mesa" data-en="The table">La mesa</a>
+</nav>
+<main id="contenido">
+
+<!-- 1. Portada con capas -->
+<section id="portada" class="cover">
+  <picture class="layer back" data-depth="0.16"><source media="(orientation:portrait)" srcset="story/hero-p.webp" width="900" height="1620"><img src="story/hero-l.webp" width="1600" height="960" alt="Mesa de cocina con una libreta, un jarrito de barro y monedas, con luz de ventana" data-en-alt="Kitchen table with a notebook, a clay mug and coins in window light" fetchpriority="high"></picture>
+  <picture class="layer back dusk" data-depth="0.16" aria-hidden="true"><source media="(orientation:portrait)" data-srcset="story/dusk-p.webp"><img data-src="story/dusk-l.webp" width="1600" height="960" alt=""></picture>
+  <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="shade"></div>
+  <div class="dust" aria-hidden="true"></div>
+  <img class="tag" id="tag" src="story/tag.webp" width="420" height="1641" alt="Etiqueta de cartón que dice $199" data-en-alt="Cardboard tag that reads $199">
+  <div class="cover-text">
+    <h1 data-en="It looks like so little.">Parece poquito.</h1>
+    <p data-en="$199 a week for a screen. And in the end?">$199 a la semana por una pantalla. ¿Y al final?</p>
+    <a class="btn" href="app.html" data-app data-en="Analyze an ad">Analizar un anuncio</a>
+    <button type="button" class="plain" id="motion"></button>
+  </div>
+  <img class="fly f1" src="story/coin-1.webp" width="240" height="240" alt="" data-depth="-0.55"><img class="fly f2" src="story/coin-2.webp" width="240" height="240" alt="" data-depth="-0.9"><img class="fly f3" src="story/coin-3.webp" width="240" height="240" alt="" data-depth="-0.35">
+</section>
+
+<!-- 2. Escena fija: el anuncio, paso a paso -->
+<section id="anuncio" class="read">
+  <div class="stage">
+    <h2 class="words" data-en="The ad says it in pieces">El anuncio lo dice por partes</h2>
+    <div class="read-cols">
+      <div class="sign">
+        <p class="sign-top" data-en="55-inch screen">Pantalla de 55 pulgadas</p>
+        <p><mark data-k="1">$199</mark> <span data-en="a week">a la semana</span><br><span data-en="for">por</span> <mark data-k="2" data-en="104 weeks">104 semanas</mark></p>
+        <p class="sign-small"><span data-en="Cash price">De contado</span> <mark data-k="3">$8,999</mark></p>
+        <p class="sample" data-en="Sample ad">Anuncio de ejemplo</p>
+      </div>
+      <ol class="steps">
+        <li><b data-en="This is what stands out">Esto es lo que resalta</b><span data-en="A small payment, in large type.">Un pago pequeño, en letras grandes.</span></li>
+        <li><b data-en="It repeats 104 times">Se repite 104 veces</b><span data-en="That is two full years of weekly payments.">Son dos años completos de pagos semanales.</span></li>
+        <li><b data-en="The cash price is $8,999">De contado cuesta $8,999</b><span data-en="This is the figure to compare against.">Es la cifra contra la que hay que comparar.</span></li>
+        <li class="sum"><b>104 × $199 = <em data-v="total">$20,696</em></b><span data-en="The ad never adds it up. We just did.">El anuncio no hace esta suma. Aquí ya está hecha.</span></li>
+      </ol>
+    </div>
+    <div class="cells" id="cells" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- 3. Recorrido horizontal: la moneda y las 104 semanas -->
+<section id="camino" class="road">
+  <div class="stage">
+    <div class="road-head"><h2 data-en="Follow the coin">Siga la moneda</h2>
+      <p class="week"><span data-en="Week">Semana</span> <b id="week">1</b><i id="paid">$199</i></p></div>
+    <div class="track">
+      <img class="strip" src="story/strip.webp" width="4400" height="880" loading="lazy" alt="Repisa de madera con una etiqueta, monedas, un jarrito, una calculadora y un recibo" data-en-alt="Wooden shelf with a tag, coins, a clay mug, a calculator and a receipt">
+      <div class="stop" style="--x:15%"><b data-en="Week 1">Semana 1</b><span data-en="$199. You barely notice it.">$199. Casi no se siente.</span></div>
+      <div class="stop" style="--x:46%"><b data-en="Week 46">Semana 46</b><span data-en="You have now paid what the screen costs.">Ya pagó lo que cuesta la pantalla.</span></div>
+      <div class="stop" style="--x:69%"><b data-en="Week 78">Semana 78</b><span data-en="A year and a half in. You are only paying for the credit.">Año y medio después. Ya solo paga el crédito.</span></div>
+      <div class="stop" style="--x:89%"><b data-en="Week 104">Semana 104</b><span data-en="Last payment. $20,696 in total.">Último pago. En total, $20,696.</span></div>
+      <div class="ticks" id="ticks" aria-hidden="true"></div>
+      <div class="roller"><img src="story/coin.webp" width="400" height="400" alt="" loading="lazy"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Cinta -->
+<div class="tape" aria-hidden="true"><div class="tape-in" data-en="No down payment|Take it home today|Easy payments|Only $199|Pay later|And the total?">Sin enganche|Llévesela hoy|Pagos fáciles|Solo $199|Pague después|¿Y el total?</div></div>
+
+<!-- 4. Foto que crece -->
+<section id="comparacion" class="grow">
+  <div class="stage">
+    <h2 class="words before" data-en="One coin for every payment">Una moneda por cada pago</h2>
+    <figure><picture><source media="(orientation:portrait)" srcset="story/grow-p.webp" width="900" height="1620"><img src="story/grow-l.webp" width="1600" height="960" loading="lazy" alt="Dos grupos de monedas apiladas: 46 junto a una etiqueta de $8,999 y 104 junto a una de $20,696" data-en-alt="Two groups of stacked coins: 46 beside a $8,999 tag and 104 beside a $20,696 tag"></picture></figure>
+    <p class="over"><b data-en="Same screen.">La misma pantalla.</b> <span data-en="2.3 times the price." data-v="times">2.3 veces el precio.</span></p>
+  </div>
+</section>
+
+<!-- 5. Números -->
+<section id="numeros" class="numbers">
+  <img class="drift d1" src="story/coin-2.webp" width="240" height="240" alt="" loading="lazy"><img class="drift d2" src="story/coin-3.webp" width="240" height="240" alt="" loading="lazy"><img class="drift d3" src="story/coin-1.webp" width="240" height="240" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 class="words" data-en="Where the money went">A dónde se fue el dinero</h2>
+    <p class="huge"><span data-count="extra">$11,697</span></p>
+    <p class="lead" data-en="is the cost of the credit in this example, on top of the price.">es el costo del crédito en este ejemplo, además del precio.</p>
+    <div class="bars">
+      <div><p><span data-en="Cash">De contado</span><b data-count="cash">$8,999</b></p><i class="b item" data-w="cash"></i></div>
+      <div><p><span data-en="On credit">A crédito</span><b data-count="total">$20,696</b></p><span class="two" data-w="total"><i class="b item"></i><i class="b cost"></i></span></div>
+    </div>
+    <dl class="trio">
+      <div><dt data-en="payments cover the screen">pagos cubren la pantalla</dt><dd data-count="item">46</dd></div>
+      <div><dt data-en="payments are the cost of credit">pagos son costo del crédito</dt><dd data-count="credit">58</dd></div>
+      <div><dt data-en="effective yearly rate, estimated">de tasa anual efectiva, estimada</dt><dd data-count="rate">165.9%</dd></div>
+    </dl>
+    <p class="fine" data-en="Figures from the sample ad, computed with the tool's own formulas. The payment count covers the price first and the credit after; a lender splits every payment. The rate is not the official APR or CAT.">Cifras del anuncio de ejemplo, calculadas con las fórmulas de la herramienta. Los pagos se cuentan cubriendo primero el precio y después el crédito; en la práctica, cada pago se reparte. La tasa no es el CAT oficial.</p>
+  </div>
+</section>
+
+<!-- Minijuego -->
+<section id="juego" class="play">
+  <div class="wrap">
+    <h2 class="words" data-en="Which one is cheaper?">¿Cuál sale más barato?</h2>
+    <p class="lead" data-en="Two ads, one product. Five rounds with made-up prices.">Dos anuncios, un producto. Cinco rondas con precios inventados.</p>
+    <div id="game" class="game"></div>
+  </div>
+</section>
+
+<!-- Simulador 3D -->
+<section id="trato" class="deal">
+  <div class="wrap">
+    <h2 class="words" data-en="Build a deal, coin by coin">Arme un trato, moneda por moneda</h2>
+    <div class="deal-cols">
+      <div class="deal-box"><img class="desk-photo" src="story/grow-l.webp" width="1600" height="960" loading="lazy" alt=""><canvas id="tower" aria-hidden="true"></canvas>
+        <p class="hint" data-en="Drag sideways to turn">Arrastre de lado para girar</p><span class="turn"><button type="button" data-turn="-0.5" data-scene="tower" aria-label="Girar a la izquierda" data-en-label="Turn left">←</button><button type="button" data-turn="0.5" data-scene="tower" aria-label="Girar a la derecha" data-en-label="Turn right">→</button></span></div>
+      <div class="deal-form">
+        <div id="presets" class="presets" role="group" aria-label="Ejemplos de tratos" data-en-label="Sample deals"><button type="button" data-deal="8999,199,104" data-en="Screen">Pantalla</button><button type="button" data-deal="4999,149,48" data-en="Phone">Celular</button><button type="button" data-deal="24999,499,72" data-en="Motorcycle">Motocicleta</button></div>
+        <label for="s-cash"><span data-en="Cash price">Precio de contado</span><output id="o-cash" for="s-cash"></output></label><input id="s-cash" type="range" min="999" max="29999" step="100" value="8999">
+        <label for="s-payment"><span data-en="Each weekly payment">Cada pago semanal</span><output id="o-payment" for="s-payment"></output></label><input id="s-payment" type="range" min="49" max="999" step="10" value="199">
+        <label for="s-count"><span data-en="For how long">Durante</span><output id="o-count" for="s-count"></output></label><input id="s-count" type="range" min="4" max="156" step="4" value="104">
+        <div class="deal-out" aria-live="polite"><p id="deal-label"></p><p id="deal-total" class="deal-total"></p><p id="deal-text"></p><p id="deal-more" class="more"></p></div>
+        <p class="legend"><span data-en="Silver: covers the price">Plateadas: cubren el precio</span><span class="x" data-en="Copper: cost of the credit">Cobrizas: costo del crédito</span></p>
+        <a class="btn" id="deal-open" href="app.html" data-app data-en="See this deal in full">Ver este trato completo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- La herramienta -->
+<section id="herramienta" class="tool">
+  <div class="wrap tool-cols">
+    <div><h2 class="words" data-en="Now try it with your ad">Ahora hágalo con su anuncio</h2>
+      <ul class="does">
+        <li><b data-en="Paste it or photograph it">Péguelo o tómele una foto</b><span data-en="It reads Spanish and English, right on your device.">Lee español e inglés, en su propio dispositivo.</span></li>
+        <li><b data-en="See what's missing">Vea qué no dice</b><span data-en="And what to ask before you sign.">Y qué preguntar antes de firmar.</span></li>
+        <li><b data-en="Check every payment">Revise cada pago</b><span data-en="With a full amortization table.">Con su tabla de amortización completa.</span></li>
+        <li><b data-en="Try other terms">Pruebe otro trato</b><span data-en="Pay extra, pay early, or save up instead.">Pagar más, liquidar antes o mejor ahorrar.</span></li>
+        <li><b data-en="Compare offers">Compare ofertas</b><span data-en="And take a PDF report with you.">Y llévese un informe en PDF.</span></li>
+      </ul>
+      <a class="btn" href="app.html" data-app data-en="Open the tool">Abrir la herramienta</a></div>
+    <figure class="screen"><img src="story/screen-es.webp" data-en-src="story/screen-en.webp" width="600" height="1300" loading="lazy" alt="La herramienta con el resultado del anuncio de ejemplo: $20,696" data-en-alt="The tool showing the result of its sample ad"></figure>
+  </div>
+</section>
+
+<!-- 9. La mesa que responde -->
+<section id="mesa" class="desk">
+  <div class="wrap"><h2 class="words" data-en="Touch what's on the table">Toque lo que hay en la mesa</h2><div class="chips" id="chips"></div></div>
+  <div class="desk-box">
+    <img class="desk-photo" src="story/final-l.webp" width="1600" height="960" loading="lazy" alt="">
+    <canvas id="desk" aria-hidden="true"></canvas>
+    <span class="turn"><button type="button" data-turn="-0.4" data-scene="desk" aria-label="Girar a la izquierda" data-en-label="Turn left">←</button><button type="button" data-turn="0.4" data-scene="desk" aria-label="Girar a la derecha" data-en-label="Turn right">→</button></span>
+  </div>
+  <p class="wrap desk-help"><span data-en="Tap an object to bring it closer. Drag it to turn it.">Toque un objeto para acercarlo. Arrástrelo para girarlo.</span> <button type="button" class="plain" id="sound"></button></p>
+  <p id="reply" class="reply" role="status" data-en="Each object has something to say.">Cada objeto tiene algo que decir.</p>
+</section>
+
+<!-- Tres preguntas -->
+<section id="preguntas" class="ask3">
+  <div class="wrap">
+    <h2 class="words" data-en="Three questions for the store">Tres preguntas para la tienda</h2>
+    <ol>
+      <li data-en="What does it cost if I pay in cash today?">¿Cuánto cuesta si lo pago hoy de contado?</li>
+      <li data-en="How much will I have paid in total at the end?">¿Cuánto habré pagado en total al final?</li>
+      <li data-en="If I pay it off early, how much do I save?">Si liquido antes, ¿cuánto me ahorro?</li>
+    </ol>
+    <button type="button" class="btn dark" id="copy3" data-en="Copy the questions">Copiar las preguntas</button>
+  </div>
+</section>
+
+<!-- 10. Cierre -->
+<section id="cierre" class="end">
+  <picture class="layer back"><source media="(orientation:portrait)" srcset="story/final-p.webp" width="900" height="1620"><img src="story/final-l.webp" width="1600" height="960" loading="lazy" alt="Vista desde arriba de la mesa con las cuentas hechas" data-en-alt="The table from above, with the math done"></picture>
+  <div class="end-text"><h2 class="words" data-en="Before you sign, look at the end">Antes de firmar, mire el final</h2>
+    <i class="stroke" aria-hidden="true"></i>
+    <a class="btn big" href="app.html" data-app data-en="Analyze an ad">Analizar un anuncio</a></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p data-en="The screen, the ad and its figures are a demonstration. The results are estimates, not financial or legal advice.">La pantalla, el anuncio y sus cifras son una demostración. Los resultados son estimaciones, no asesoría financiera ni legal.</p>
+  <details><summary data-en="Credits and licenses">Créditos y licencias</summary>
+    <ul>
+      <li data-en="Images and 3D objects: modeled for this project and rendered in Blender with Cycles. They are not photographs.">Imágenes y objetos 3D: modelados para este proyecto y renderizados en Blender con Cycles. No son fotografías.</li>
+      <li data-en="Environment light: Poly Haven HDRIs, CC0, from the pmndrs assets package.">Luz de ambiente: HDRI de Poly Haven, CC0, del paquete pmndrs assets.</li>
+      <li data-en="Scanned textures: worn wood and painted wall by Poly Haven, scratched metal by ambientCG, CC0. Clay, cardboard and paper: generated for this project.">Texturas escaneadas: madera gastada y pared pintada de Poly Haven y metal rayado de ambientCG, CC0. Barro, cartón y papel: generadas para este proyecto.</li>
+      <li data-en="Animation: GSAP and ScrollTrigger, standard no-charge license. 3D: Three.js, MIT.">Animación: GSAP y ScrollTrigger, licencia estándar sin costo. 3D: Three.js, MIT.</li>
+      <li data-en="Typefaces: Bodoni Moda, IBM Plex Sans and Bowlby One, SIL Open Font License.">Tipografías: Bodoni Moda, IBM Plex Sans y Bowlby One, SIL Open Font License.</li>
+      <li data-en="Idea, code, texts and images made with Claude, an AI assistant, directed by Gabriel.">Idea, código, textos e imágenes hechos con Claude, un asistente de IA, bajo la dirección de Gabriel.</li>
+    </ul></details>
+</div></footer>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script type="module" src="story/story.js"></script>
+</body>
+</html>
